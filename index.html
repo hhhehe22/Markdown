@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Markdown Studio 4.2 — 문서 변환 · 뷰어 · 내보내기</title>
+<title>Markdown Studio 4.3 — 문서 변환 · 뷰어 · 내보내기</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI1NjNlYiIvPjxzdG9wIG9mZnNldD0iLjY1IiBzdG9wLWNvbG9yPSIjNjU1M2ViIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTciIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTQgNDRWMjBsMTEgMTQgMTEtMTR2MjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1LjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00MSAzNmw4IDhtLTggMGg4di04IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
 
 <style>
@@ -131,7 +131,7 @@ select{font-size:15px;padding:11px 12px;min-height:43px}
 </section>
 
 <section id="exportView" class="hidden" aria-label="Markdown 문서 내보내기">
-  <div class="export-hero"><div class="eyebrow">CREATE. STYLE. SHARE.</div><h1>Markdown을 완성된 문서로.</h1><p>Markdown을 업로드하거나 직접 입력한 뒤 PDF, Word, HWPX, Excel로 내보내세요.<br>HWPX 문서도 브라우저에서 만들 수 있습니다. 구형 HWP는 한글에서 별도로 저장해주세요.</p></div>
+  <div class="export-hero"><div class="eyebrow">CREATE. STYLE. SHARE.</div><h1>Markdown을 완성된 문서로.</h1><p>Markdown을 업로드하거나 직접 입력한 뒤 PDF, Word, Excel로 내보내세요.<br>원하는 파일 형식으로 저장하고 결과를 확인하세요.</p></div>
   <div class="export-layout">
     <section class="panel export-card">
       <div class="export-upload"><button id="exportPick" class="btn accent" type="button">＋ Markdown 파일 열기</button><button id="exportFromViewer" class="btn" type="button">뷰어 내용 가져오기</button><input class="hidden" id="exportPicker" type="file" accept=".md,.markdown,.txt,text/plain,text/markdown"><span class="minor" id="exportFileLabel">새 문서</span></div>
@@ -155,10 +155,9 @@ Markdown을 입력하거나 .md 파일을 열어주세요.
       <div class="export-field"><label class="export-label" for="exportFont">글꼴</label><select id="exportFont"><option value="Malgun Gothic">맑은 고딕</option><option value="Batang">바탕</option><option value="Arial">Arial</option></select></div>
       <div class="export-field"><label class="export-label" for="exportSize">본문 글자 크기</label><select id="exportSize"><option value="10">10pt</option><option value="11" selected>11pt</option><option value="12">12pt</option><option value="13">13pt</option></select></div>
       <div class="export-field"><label class="export-label" for="exportMargin">페이지 여백</label><select id="exportMargin"><option value="15">좁게 · 15mm</option><option value="20" selected>보통 · 20mm</option><option value="25">넓게 · 25mm</option></select></div>
-      <div class="export-actions"><button type="button" id="exportPdf" class="btn accent">↓ PDF로 저장 (인쇄창)</button><button type="button" id="exportDocx" class="btn primary">↓ Word (.docx)</button><button type="button" id="exportHwpx" class="btn accent">↓ 한글 (.hwpx) · 베타</button><button type="button" id="exportXlsx" class="btn primary">↓ Excel (.xlsx)</button><button type="button" id="exportHtml" class="btn">↓ HTML 다운로드</button><button type="button" id="exportMd" class="btn">↓ Markdown 다운로드</button></div>
+      <div class="export-actions"><button type="button" id="exportPdf" class="btn accent">↓ PDF로 저장 (인쇄창)</button><button type="button" id="exportDocx" class="btn primary">↓ Word (.docx)</button><button type="button" id="exportXlsx" class="btn primary">↓ Excel (.xlsx)</button><button type="button" id="exportHtml" class="btn">↓ HTML 다운로드</button><button type="button" id="exportMd" class="btn">↓ Markdown 다운로드</button></div>
       <p id="exportStatus" class="export-status" role="status"></p>
-      <div class="export-note"><b>한글 문서 사용 안내</b><br>HWPX는 표준 XML 패키지로 생성하는 베타 기능입니다. 제목·본문·목록을 지원하고 표는 텍스트로 출력합니다. 한글 버전에 따라 열리지 않을 수도 있습니다. <b>생성한 파일을 한글에서 열어 확인하세요.</b> 구형 HWP가 필요하면 한글에서 HWPX를 열어 <b>다른 이름으로 저장 → HWP</b>를 선택하세요.</div>
-      <p class="export-info">PDF는 인쇄 창에서 ‘PDF로 저장’을 선택합니다. PDF는 인쇄 기능을 사용합니다. Word·Excel·HWPX 기본 생성 기능은 HTML 내부의 ZIP 엔진을 이용합니다. 복잡한 이미지·병합 표·수식은 결과를 확인해주세요.</p>
+      <p class="export-info">PDF는 인쇄 창에서 ‘PDF로 저장’을 선택합니다. PDF는 인쇄 기능을 사용합니다. Word·Excel 기본 생성 기능은 HTML 내부의 ZIP 엔진을 이용합니다. 복잡한 이미지·병합 표·수식은 결과를 확인해주세요.</p>
     </aside>
   </div>
 </section>
@@ -277,7 +276,7 @@ $('viewerDownload').onclick=()=>{if(viewerLoaded){const name=/\.(md|markdown)$/i
 // 4.0 Markdown export. DOCX created locally in browser using docx.js.
 const exText=$('exportEditor'), exStatus=$('exportStatus');
 const exOptions=()=>({font:$('exportFont').value,size:Number($('exportSize').value),margin:Number($('exportMargin').value),paper:$('exportPaper').value});
-function exportedName(ext){const n=$('exportName').value.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')||'문서';return n.replace(/\.(md|markdown|html|docx|pdf|hwpx|xlsx)$/i,'')+'.'+ext}
+function exportedName(ext){const n=$('exportName').value.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')||'문서';return n.replace(/\.(md|markdown|html|docx|pdf|xlsx)$/i,'')+'.'+ext}
 function escapeInline(s){
   return esc(String(s)).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\n]+)\*/g,'<em>$1</em>');
 }
@@ -385,73 +384,6 @@ async function createDocxOffline(){
  return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
 }
 $('exportDocx').onclick=async()=>{const b=$('exportDocx');b.disabled=true;exStatus.textContent='Word 문서를 생성하고 있습니다…';try{const blob=await createDocxOffline();if(blob){download(blob,exportedName('docx'));exStatus.textContent='Word 파일 다운로드를 시작했습니다. Word에서 실제 열림·표·이미지 표시를 확인하세요.'}}catch(e){exStatus.textContent='Word 변환 실패: '+e.message}finally{b.disabled=false}};
-
-// 4.1: OWPML-based experimental HWPX package generator. No server calls.
-const hwpxEscape=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
-function hwpxParagraphs(){
-  const body=document.createElement('div');body.innerHTML=exportMarkup();
-  let id=1;const parts=[];
-  const contentNodes=[...body.children];
-  function add(text,type='normal'){
-    const t=String(text??'').replace(/\u00a0/g,' ').trim();if(!t)return;
-    const isTitle=type==='h1'||type==='h2';
-    let style=isTitle?'1':'0';
-    // 1: heading, 2: emphasized
-    const char=isTitle?'1':'0';
-    parts.push(`<hp:p id="${id++}" paraPrIDRef="0" styleIDRef="${style}" pageBreak="0" columnBreak="0"><hp:run charPrIDRef="${char}"><hp:t>${hwpxEscape(t)}</hp:t></hp:run></hp:p>`);
-  }
-  function flatten(node,prefix=''){
-    if(!node || node.nodeType!==1)return;
-    const tag=node.tagName.toLowerCase();
-    if(/^h[1-6]$/.test(tag)){add(node.textContent,tag);return}
-    if(tag==='hr'){add('────────────────────────');return}
-    if(tag==='img'){add('[이미지: '+(node.getAttribute('alt')||'원본 문서 참조')+']');return}
-    if(tag==='table'){
-      // HWPX table XML requires cell size/position/layout styles: preserve all content safely as tab-delimited text.
-      for(const row of node.querySelectorAll('tr'))add([...row.children].filter(e=>/^(TH|TD)$/.test(e.tagName)).map(e=>e.textContent.trim().replace(/\s+/g,' ')).join('    |    '));
-      return;
-    }
-    if(tag==='ul'||tag==='ol'){
-      let i=0;for(const li of node.children){if(li.tagName==='LI')add((tag==='ul'?'• ':(++i)+'. ')+li.textContent)}return;
-    }
-    if(tag==='pre'){add(node.textContent);return}
-    if(tag==='p'||tag==='blockquote'){add((tag==='blockquote'?'❝ ':'')+node.textContent);return}
-    if(tag==='div'||tag==='section'||tag==='article'){for(const ch of node.children)flatten(ch);return}
-    add(prefix+node.textContent);
-  }
-  for(const n of contentNodes)flatten(n);
-  if(!parts.length)add('빈 문서');
-  return parts.join('');
-}
-async function makeHwpx(){
-  if(!window.JSZip)throw Error('ZIP 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');
-  const zip=new JSZip();
-  zip.file('mimetype','application/hwp+zip',{compression:'STORE',createFolders:false});
-  const date=new Date().toISOString().slice(0,10), title=hwpxEscape($('exportName').value||'문서');
-  const xmlHead='<?xml version="1.0" encoding="UTF-8"?>\n';
-  zip.file('META-INF/container.xml',xmlHead+`<ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container"><ocf:rootfiles><ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/></ocf:rootfiles></ocf:container>`);
-  zip.file('Contents/content.hpf',xmlHead+`<opf:package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.0"><opf:metadata><dc:title>${title}</dc:title><dc:creator>Markdown Studio</dc:creator><dc:date>${date}</dc:date><dc:language>ko-KR</dc:language></opf:metadata><opf:manifest><opf:item id="header" href="header.xml" media-type="application/xml"/><opf:item id="section0" href="section0.xml" media-type="application/xml"/><opf:item id="settings" href="settings.xml" media-type="application/xml"/></opf:manifest><opf:spine><opf:itemref idref="section0"/></opf:spine></opf:package>`);
-  const pt=exOptions().size;
-  zip.file('Contents/header.xml',xmlHead+`<hh:head xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head"><hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/><hh:refList><hh:fontfaces itemCnt="2"><hh:fontface lang="HANGUL" fontCnt="1"><hh:font name="맑은 고딕" type="TTF"/></hh:fontface><hh:fontface lang="LATIN" fontCnt="1"><hh:font name="Arial" type="TTF"/></hh:fontface></hh:fontfaces><hh:borderFills itemCnt="1"><hh:borderFill id="0"/></hh:borderFills><hh:charProperties itemCnt="2"><hh:charPr id="0" height="${pt*100}" textColor="#202A3C"/><hh:charPr id="1" height="${Math.round(pt*135)}" textColor="#202A3C"><hh:bold/></hh:charPr></hh:charProperties><hh:paraProperties itemCnt="1"><hh:paraPr id="0" align="LEFT"/></hh:paraProperties><hh:styles itemCnt="2"><hh:style id="0" type="PARA" name="바탕글" paraPrIDRef="0" charPrIDRef="0"/><hh:style id="1" type="PARA" name="제목" paraPrIDRef="0" charPrIDRef="1"/></hh:styles><hh:bullets/><hh:numberings/></hh:refList></hh:head>`);
-  zip.file('Contents/section0.xml',xmlHead+`<hs:sec xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" xmlns:hp="http://www.hancom.co.kr/hwpml/2011/paragraph">${hwpxParagraphs()}</hs:sec>`);
-  zip.file('Contents/settings.xml',xmlHead+'<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app"/>');
-  zip.file('version.xml',xmlHead+'<ha:HCFVersion xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" targetApplication="WORDPROC" major="5" minor="1" micro="0" buildNumber="0" os="Windows"/>');
-  zip.file('Preview/PrvText.txt',exText.value.slice(0,2000));
-  const invalid=[];
-  for(const path of ['META-INF/container.xml','Contents/content.hpf','Contents/header.xml','Contents/section0.xml','Contents/settings.xml','version.xml']){
-    const content=await zip.file(path).async('string');
-    if(new DOMParser().parseFromString(content,'application/xml').querySelector('parsererror'))invalid.push(path);
-  }
-  if(invalid.length)throw Error('HWPX XML 생성 오류: '+invalid.join(', '));
-  return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/hwp+zip'});
-}
-$('exportHwpx').onclick=async()=>{
-  const btn=$('exportHwpx');btn.disabled=true;exStatus.textContent='HWPX 패키지를 생성하고 있습니다…';
-  try{const blob=await makeHwpx();download(blob,exportedName('hwpx'));exStatus.textContent='HWPX 파일 다운로드를 시작했습니다. 한글에서 열림을 확인해야 하는 베타 기능입니다.'}
-  catch(e){exStatus.textContent='HWPX 생성 실패: '+e.message}
-  finally{btn.disabled=false}
-};
-
 
 // 4.2: Excel export. Tables are separate worksheets; prose is saved in a readable main sheet.
 function worksheetName(raw,used){
